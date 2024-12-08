@@ -1,0 +1,14 @@
+{
+	"name": "Bond",
+	"description": "",
+	"launch_path": "/index.html",
+	"icons": {
+		"32": "favicons/favicon-32x32.png",
+		"16": "favicons/favicon-16x16.png"
+	},
+	"developer": {
+		"name": "Hiro",
+		"url": "https://trybond.netlify.app"
+	},
+	"default_locale": "en"
+}

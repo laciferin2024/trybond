@@ -112,8 +112,8 @@ jobs:
           # base for tags
           images: |
             ${{env.IMAGE}}/${{github.repository}}
-            ${{env.IMAGE}}/zpay
-            ${{env.IMAGE}}/zpay.app
+            ${{env.IMAGE}}/bond
+            ${{env.IMAGE}}/bond.app
 
           tags: |
 

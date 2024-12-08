@@ -1,0 +1,55 @@
+image: node:20.2.0
+
+stages:
+  - install
+  - build
+  - deploy
+
+cache:
+  key: $CI_COMMIT_REF_SLUG
+  paths:
+    - node_modules
+  policy: pull-push
+
+install_dependencies:
+  stage: install
+  before_script:
+    - npm run setup
+  script:
+    - bun install
+  cache:
+    key:
+      files:
+        - package.json
+        - bun.lockb
+    paths:
+      - node_modules
+
+build:
+  stage: build
+  before_script:
+    - npm run setup
+  script:
+    - bun check
+    - bun run build
+  dependencies:
+    - install_dependencies
+
+prettier:
+  stage: deploy
+  before_script:
+    - npm run setup
+  script:
+    - bun run style
+  only:
+    - main
+    - ci/*
+  # TODO
+  #  allow_failure: true
+  #  rules:
+  #    - if: '$CI_PIPELINE_SOURCE == "pull_request" && $CI_COMMIT_BRANCH == "main"'
+  #      changes:
+  #        - '**'
+  dependencies:
+    - build
+#https://docs.gitlab.com/ee/ci/pipelines/pipeline_architectures.html#basic-pipelines

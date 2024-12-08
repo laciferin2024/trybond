@@ -30,14 +30,14 @@ on:
 #   cancel-in-progress: false
 
 env:
-  # zpay: $HOME/zpay
+  # bond: $HOME/bond
   CI_REPO: ${{github.repository_owner}}/ci
-  zpay: zpay
+  bond: bond
   REGISTRY: ghcr.io
   IMAGE: ghcr.io/${{github.repository_owner}}
-  IMAGE_NAME: zpay
-  PUSH_TAG: zpay:latest
-  REPO: zpay
+  IMAGE_NAME: bond
+  PUSH_TAG: bond:latest
+  REPO: bond
 
 jobs:
   trigger-ci:
@@ -52,7 +52,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           token: ${{ github.token }}
-          # path: ${{env.zpay}}
+          # path: ${{env.bond}}
 
       - name: Set branch name
         run: |
@@ -63,7 +63,7 @@ jobs:
           echo BRANCH_NAME=$BRANCH_NAME >> $GITHUB_ENV
 
       - name: Get commit message
-        # working-directory: ${{env.zpay}}
+        # working-directory: ${{env.bond}}
         id: get_commit_message
         run: |
           echo "COMMIT_MESSAGE=$(git log -1 --pretty=%B)" >> $GITHUB_ENV
@@ -74,7 +74,7 @@ jobs:
         with:
           repository: ${{env.CI_REPO}}
           token: ${{ secrets.TOKEN_GITHUB }}
-          path: ${{env.zpay}}
+          path: ${{env.bond}}
           persist-credentials: true
 
       - name: Config
@@ -88,8 +88,8 @@ jobs:
         with:
           # base for tags
           images: |
-            ${{env.IMAGE}}/zpay
-            ${{env.IMAGE}}/zpay.app
+            ${{env.IMAGE}}/bond
+            ${{env.IMAGE}}/bond.app
 
           tags: |
 
@@ -114,11 +114,11 @@ jobs:
         with:
           # base for tags
           images: |
-            # ${{env.IMAGE}}/zpay-lite
-            # ${{env.IMAGE}}/zpay-lite.app
-            # ${{env.IMAGE}}/zpay.lite
-            ${{env.IMAGE}}/zpay
-            ${{env.IMAGE}}/zpay.app
+            # ${{env.IMAGE}}/bond-lite
+            # ${{env.IMAGE}}/bond-lite.app
+            # ${{env.IMAGE}}/bond.lite
+            ${{env.IMAGE}}/bond
+            ${{env.IMAGE}}/bond.app
 
           tags: |
             # set latest tag for main branch
@@ -145,9 +145,9 @@ jobs:
           echo "${{ steps.meta.outputs.tags }}"
 
       - name: Create branch
-        # working-directory: ${{env.zpay}}
+        # working-directory: ${{env.bond}}
         run: |
-          cd ${{ env.zpay }}
+          cd ${{ env.bond }}
           git fetch origin
           git checkout -b ${BRANCH_NAME} || git checkout ${BRANCH_NAME}
           git checkout main . #update github workflows
